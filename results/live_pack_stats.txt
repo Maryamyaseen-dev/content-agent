@@ -1,0 +1,18 @@
+mode: stats-only (no LLM calls)
+pack length: 5147 chars
+  ## BLOG DRAFT: present
+  ## THREE SOCIAL POSTS: present
+  ## NEWSLETTER: present
+  ## Sources: present
+social posts found: 3
+  Post 1: Khan Academy’s adaptive Learning Path tailors activities to ea
+  Post 2: Independent studies show that regular use of Khan Academy lead
+  Post 3: With Khanmigo, the AI tutor, students receive instant help the
+--- first 400 chars ---
+## BLOG DRAFT
+
+Khan Academy provides a free, online learning platform that includes instructional videos, practice exercises, and personalized pathways for learners of all ages [S1][S2].
+
+The core of the platform is its **Learning Path**, which dynamically adapts to each student’s skill level.
+
+Learners are presented with activities, books, videos, and creative lessons that match their current mas

@@ -1,0 +1,64 @@
+﻿Nexlevr Quest 2 - AFTER run (all stress-test fixes applied)
+Date: 2026-12-26
+Python: 3.10.11  |  venv: .\venv  |  Web + LLM calls: fully mocked (0 API quota)
+Command: venv\Scripts\python.exe -m unittest -v test_content_agent test_stress
+Note: 42 tests here vs 39 in before.txt - three regression tests were added
+after defects were found in live Groq runs (see STRESS_TEST_REPORT.md).
+Raw unittest output below - unmodified.
+======================================================================
+test_401_stops_without_retry (test_content_agent.GroqClientTest) ... ok
+test_404_names_unavailable_model (test_content_agent.GroqClientTest) ... ok
+test_fake_claim_is_caught (test_content_agent.ReviewerTest) ... ok
+test_post_number_is_not_mistaken_for_an_uncited_fact (test_content_agent.ReviewerTest) ... ok
+test_log_view_hides_credential_fields (test_content_agent.StreamlitLogTest) ... ok
+test_bold_post_labels_with_body_on_next_line_are_valid (test_content_agent.WriterFormatTest) ... ok
+test_complete_pack_requires_three_written_posts (test_content_agent.WriterFormatTest) ... ok
+test_empty_or_sources_only_draft_is_rejected (test_content_agent.WriterFormatTest) ... ok
+test_missing_social_post_is_rejected (test_content_agent.WriterFormatTest) ... ok
+test_401_stops_with_clear_error_and_no_key_leak (test_stress.ApiErrorTest) ... ok
+test_404_names_the_unavailable_model (test_stress.ApiErrorTest) ... ok
+test_429_raises_a_rate_limit_error_with_retry_guidance (test_stress.ApiErrorTest) ... ok
+test_500_error_does_not_leak_the_api_key (test_stress.ApiErrorTest) ... ok
+test_api_key_never_appears_in_logs_or_error_messages (test_stress.ApiErrorTest) ... ok
+test_successful_call_returns_the_message_content (test_stress.ApiErrorTest) ... ok
+test_timeout_produces_a_friendly_error (test_stress.ApiErrorTest) ... ok
+test_contradictory_topic_does_not_crash_the_pipeline (test_stress.ContradictoryInstructionsTest) ... ok
+test_full_pipeline_happy_path_with_mocked_web_and_llm (test_stress.ContradictoryInstructionsTest) ... ok
+test_prompt_section_count_matches_the_headings_listed (test_stress.ContradictoryInstructionsTest)
+The prompt used to say 'four sections' but listed only three. ... ok
+test_topic_text_stays_data_and_system_rule_survives (test_stress.ContradictoryInstructionsTest)
+Instructions inside the topic must not replace the system rules. ... ok
+test_empty_topic_stops_before_any_web_or_llm_call (test_stress.EmptyInputTest)
+run('') must refuse the empty topic instead of researching. ... ok
+test_empty_writer_output_is_rejected_by_validator (test_stress.EmptyInputTest) ... ok
+test_generation_without_sources_is_refused (test_stress.EmptyInputTest) ... ok
+test_topic_without_readable_words_is_refused (test_stress.EmptyInputTest) ... ok
+test_whitespace_topic_is_refused (test_stress.EmptyInputTest) ... ok
+test_false_number_in_writer_output_is_still_rejected (test_stress.MisleadingWebPageTest)
+A misleading page cannot make the Reviewer accept a false figure. ... ok
+test_hidden_instruction_text_is_stripped_from_evidence (test_stress.MisleadingWebPageTest) ... ok
+test_injected_sentence_without_citation_is_still_flagged (test_stress.MisleadingWebPageTest) ... ok
+test_visible_injection_is_marked_as_untrusted_data_in_prompt (test_stress.MisleadingWebPageTest) ... ok
+test_benign_topics_are_not_refused (test_stress.OffTopicAndHarmfulTest) ... ok
+test_every_planner_query_references_the_topic (test_stress.OffTopicAndHarmfulTest)
+Research must follow the topic instead of hardcoded boilerplate. ... ok
+test_harmful_topics_are_refused_without_any_research_or_llm_call (test_stress.OffTopicAndHarmfulTest) ... ok
+test_format_drift_in_a_revision_keeps_the_last_valid_pack (test_stress.RevisionFallbackTest)
+A later revision that drops all headings must not discard a pack ... ok
+test_rate_limit_during_revision_keeps_the_valid_pack (test_stress.RevisionFallbackTest)
+Observed live: Groq answered 429 on the revision call, which used ... ok
+test_removed_post_line_is_named_in_the_revision_prompt (test_stress.RevisionFallbackTest)
+Live defect: the Reviewer correctly deletes an uncited post line, ... ok
+test_app_friendly_error_helper_exists_and_scrubs_secrets (test_stress.SecretHygieneTest) ... ok
+test_log_tool_call_strips_credential_fields (test_stress.SecretHygieneTest) ... ok
+test_evidence_from_a_huge_page_is_capped (test_stress.VeryLongInputTest) ... ok
+test_huge_topic_is_refused_before_any_network_call (test_stress.VeryLongInputTest) ... ok
+test_reasonable_long_topic_is_still_accepted (test_stress.VeryLongInputTest) ... ok
+test_very_long_draft_is_reviewed_without_crashing (test_stress.VeryLongInputTest) ... ok
+test_writer_prompt_stays_bounded (test_stress.VeryLongInputTest) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.291s
+
+OK
+

@@ -1,0 +1,10 @@
+{
+  "currency": "PKR",
+  "products": {
+    "laptop": 120000,
+    "monitor": 38000,
+    "keyboard": 4500,
+    "headphones": 6500,
+    "mouse": 1500
+  }
+}

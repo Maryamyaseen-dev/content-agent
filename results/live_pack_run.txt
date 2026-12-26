@@ -1,0 +1,18 @@
+real sources loaded: 8
+  S1: Khan Academy | Free Online Courses, Lessons & Practice
+  S2: Khan Academy | Free Online Courses, Lessons & Practice
+  S3: How Khan Academy Helps People Learn
+Weekly content pack written to C:\Users\Hp\Documents\Default Project\content-agent\output\weekly_content_pack.md
+Sources saved to C:\Users\Hp\Documents\Default Project\content-agent\output\sources.json
+pack length: 5147 chars
+  ## BLOG DRAFT: present
+  ## THREE SOCIAL POSTS: present
+  ## NEWSLETTER: present
+  ## Sources: present
+--- first 400 chars ---
+Traceback (most recent call last):
+  File "C:\Users\Hp\Documents\Default Project\content-agent\live_pack_run.py", line 25, in <module>
+    print(pack[:400])
+  File "C:\Users\Hp\AppData\Local\Programs\Python\Python310\lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+UnicodeEncodeError: 'charmap' codec can't encode character '\u202f' in position 178: character maps to <undefined>

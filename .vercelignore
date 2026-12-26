@@ -1,0 +1,15 @@
+# Never ship the API key or heavy/local-only files to Vercel.
+.env
+venv/
+before/
+logs/
+output/
+__pycache__/
+**/__pycache__/
+test_content_agent.py
+test_stress.py
+live_error_check.py
+live_pack_run.py
+prices.json
+.vercel/
+.git/
